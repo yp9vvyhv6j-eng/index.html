@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لذة | كوكيز وكرانشي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6efe6;
+      --surface: #fffaf4;
+      --surface-2: #ede0d1;
+      --ink: #2d1b12;
+      --muted: #6f5547;
+      --primary: #5c3420;
+      --primary-dark: #3e2113;
+      --accent: #b07d56;
+      --border: #decbb6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Tajawal", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 80px;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 20px 16px; }
+    header {
+      background: linear-gradient(135deg, #3e2113 0%, #6b3d26 100%);
+      color: #fffaf4;
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 12px 30px rgba(62, 33, 19, 0.16);
+    }
+    .brand { font-size: 2.2rem; font-weight: 800; margin: 0; }
+    .tag { margin: 6px 0 14px; color: #f1dec9; font-size: 1.05rem; }
+    .policy {
+      display: inline-block;
+      background: rgba(255, 250, 244, 0.14);
+      border: 1px solid rgba(255, 250, 244, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 22px rgba(45, 27, 18, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .title-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .title-row h2 { margin: 0; font-size: 1.3rem; }
+    .price { font-weight: 800; color: var(--primary); font-size: 1.15rem; white-space: nowrap; }
+    .desc { color: var(--muted); margin: 10px 0 18px; font-size: 0.96rem; flex: 1; }
+    .controls { display: flex; gap: 10px; align-items: center; }
+    .qty {
+      display: flex; align-items: center;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+    }
+    .qty button {
+      width: 36px; height: 38px; border: 0; background: transparent;
+      font-size: 1.2rem; font-weight: 700; color: var(--primary); cursor: pointer;
+    }
+    .qty span { min-width: 28px; text-align: center; font-weight: 700; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 10px 16px;
+      font-family: inherit; font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; flex: 1; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: var(--surface-2); color: var(--ink); }
+    .checkout {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(45, 27, 18, 0.06);
+    }
+    .checkout h3 { margin: 0 0 14px; font-size: 1.3rem; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px dashed var(--border); gap: 10px;
+    }
+    .total-row {
+      display: flex; justify-content: space-between; font-size: 1.2rem;
+      font-weight: 800; margin: 14px 0 18px; color: var(--primary-dark);
+    }
+    .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 0.98rem;
+    }
+    .bank-box {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      display: none;
+    }
+    .bank-box.show { display: block; }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .wa-btn {
+      width: 100%; margin-top: 18px; padding: 14px; border-radius: 14px; border: 0;
+      background: #1f7a4c; color: #fff; font-family: inherit; font-size: 1.08rem;
+      font-weight: 800; cursor: pointer;
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--primary-dark); color: #fff; padding: 10px 18px;
+      border-radius: 999px; font-weight: 700; transition: transform 0.25s ease; z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+    .small-note { font-size: 0.86rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1 class="brand">لذة</h1>
+      <p class="tag">كوكيز وكرانشي محضّرة بالشوكليت البلجيكي</p>
+      <div class="policy">التوصيل مجاني للحزم الجديد • باقي المناطق استلام فقط</div>
+    </header>
+
+    <section class="grid" id="menu"></section>
+
+    <section class="checkout" id="checkout">
+      <h3>سلة الطلب</h3>
+      <div id="cartItems"></div>
+      <div class="total-row">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ريال</span>
+      </div>
+
+      <div class="fields">
+        <div>
+          <label for="custName">الاسم</label>
+          <input id="custName" type="text" placeholder="اكتب اسمك" />
+        </div>
+        <div>
+          <label for="custPhone">رقم الجوال</label>
+          <input id="custPhone" type="tel" placeholder="05xxxxxxxx" />
+        </div>
+        <div>
+          <label for="deliveryType">الاستلام / التوصيل</label>
+          <select id="deliveryType">
+            <option value="توصيل مجاني (الحزم الجديد)">توصيل مجاني (الحزم الجديد)</option>
+            <option value="استلام فقط (باقي المناطق)">استلام فقط (باقي المناطق)</option>
+          </select>
+        </div>
+        <div>
+          <label for="payMethod">طريقة الدفع</label>
+          <select id="payMethod">
+            <option value="تحويل بنكي (الراجحي)">تحويل بنكي (الراجحي)</option>
+            <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="addressWrap" style="margin-top:12px;">
+        <label for="address">العنوان (الحزم الجديد)</label>
+        <input id="address" type="text" placeholder="الحي / الشارع / وصف مختصر" />
+      </div>
+
+      <div class="bank-box show" id="bankBox">
+        <div><strong>البنك:</strong> مصرف الراجحي</div>
+        <div><strong>اسم الحساب:</strong> ساره جارالله بنعبدربه المالكي</div>
+        <div><strong>رقم الحساب:</strong> 640000010006082851420</div>
+        <div><strong>الآيبان:</strong> SA57 8000 0640 6080 1285 1420</div>
+        <div class="copy-row">
+          <button class="btn btn-secondary" type="button" onclick="copyText('640000010006082851420', 'تم نسخ رقم الحساب')">نسخ رقم الحساب</button>
+          <button class="btn btn-secondary" type="button" onclick="copyText('SA5780000640608012851420', 'تم نسخ الآيبان')">نسخ الآيبان</button>
+        </div>
+        <div class="small-note">أرسل إيصال التحويل على الواتساب بعد إتمام الطلب.</div>
+      </div>
+
+      <button class="wa-btn" type="button" onclick="sendWhatsApp()">إرسال الطلب عبر الواتساب</button>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const WHATSAPP_PHONE = "966579426736";
+
+    const PRODUCTS = [
+      {
+        id: "crunchy",
+        name: "بوكس كرانشي محشي كراميل",
+        subtitle: "9 حبات",
+        price: 48,
+        desc: "شوكليت بلجيكي وفيوتين مقرمش محشي كراميل."
+      },
+      {
+        id: "cookies",
+        name: "كوكيز كلاسك",
+        subtitle: "8 حبات",
+        price: 48,
+        desc: "كوكيز محشي شوكليت بلجيكي."
+      }
+    ];
+
+    const state = {
+      draftQty: { crunchy: 1, cookies: 1 },
+      cart: []
+    };
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(val, msg) {
+      navigator.clipboard?.writeText(val).catch(() => {});
+      showToast(msg);
+    }
+
+    function renderMenu() {
+      const menu = document.getElementById("menu");
+      menu.innerHTML = PRODUCTS.map(p => `
+        <article class="card">
+          <div class="title-row">
+            <h2>${p.name} (${p.subtitle})</h2>
+            <span class="price">${p.price} ريال</span>
+          </div>
+          <p class="desc">${p.desc}</p>
+          <div class="controls">
+            <div class="qty">
+              <button type="button" onclick="changeDraft('${p.id}', -1)">-</button>
+              <span id="draft-${p.id}">${state.draftQty[p.id]}</span>
+              <button type="button" onclick="changeDraft('${p.id}', 1)">+</button>
+            </div>
+            <button class="btn btn-primary" type="button" onclick="addToCart('${p.id}')">أضف للسلة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function changeDraft(id, delta) {
+      state.draftQty[id] = Math.max(1, (state.draftQty[id] || 1) + delta);
+      document.getElementById("draft-" + id).textContent = state.draftQty[id];
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      const qty = state.draftQty[id] || 1;
+      const existing = state.cart.find(item => item.id === id);
+      if (existing) existing.qty += qty;
+      else state.cart.push({ id: product.id, name: product.name, subtitle: product.subtitle, price: product.price, qty });
+      renderCart();
+      showToast("انضاف للسلة");
+    }
+
+    function removeItem(id) {
+      state.cart = state.cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const el = document.getElementById("cartItems");
+      if (!state.cart.length) {
+        el.innerHTML = `<div class="small-note">السلة فاضية، أضف بوكس من المنيو.</div>`;
+        document.getElementById("cartTotal").textContent = "0 ريال";
+        return;
+      }
+      el.innerHTML = state.cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${item.name}</strong> <span class="small-note">(${item.subtitle} × ${item.qty})</span>
+          </div>
+          <div>
+            <strong>${item.price * item.qty} ريال</strong>
+            <button class="btn btn-secondary" style="padding:4px 10px;margin-right:8px;" onclick="removeItem('${item.id}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      document.getElementById("cartTotal").textContent = total + " ريال";
+    }
+
+    document.getElementById("payMethod").addEventListener("change", e => {
+      document.getElementById("bankBox").classList.toggle("show", e.target.value.includes("تحويل"));
+    });
+
+    document.getElementById("deliveryType").addEventListener("change", e => {
+      document.getElementById("addressWrap").style.display = e.target.value.includes("توصيل") ? "block" : "none";
+    });
+
+    function sendWhatsApp() {
+      if (!state.cart.length) return showToast("أضف منتج للسلة أول");
+      const name = document.getElementById("custName").value.trim() || "غير مذكور";
+      const phone = document.getElementById("custPhone").value.trim() || "غير مذكور";
+      const delivery = document.getElementById("deliveryType").value;
+      const address = document.getElementById("address").value.trim();
+      const pay = document.getElementById("payMethod").value;
+      const total = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      const lines = [
+        "طلب جديد من متجر لذة:",
+        ...state.cart.map(i => `- ${i.name} (${i.subtitle}) × ${i.qty} = ${i.price * i.qty} ريال`),
+        `الإجمالي: ${total} ريال`,
+        `الاسم: ${name}`,
+        `الجوال: ${phone}`,
+        `الاستلام: ${delivery}`,
+        delivery.includes("توصيل") ? `العنوان: ${address || "الحزم الجديد"}` : "",
+        `الدفع: ${pay}`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank");
+    }
+
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>
